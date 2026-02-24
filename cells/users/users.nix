@@ -32,5 +32,34 @@ in {
     name = "Jadzia AIllm";
     username = "jadziaaillm";
     github_username = "jadziaaillm";
+
+    # OpenClaw AI bot runtime — enables scaffold files, env vars, and aliases
+    openclaw = true;
+
+    # Generate SSH ed25519 + GPG keys on first `home-manager switch`
+    # Keys are written idempotently; public key is printed to stdout for
+    # manual addition to secrets.nix after first activation.
+    generateKeys = true;
+
+    # Shell
+    zsh = true;
+
+    # User-specific packages for the AI bot runtime
+    packages = pkgs:
+      with pkgs; [
+        nodejs_22 # OpenClaw requires Node.js 22+
+        nodePackages.pnpm # pnpm for openclaw plugin management
+        sqlite # OpenClaw memory backend
+        ollama # Local LLM (offline / fallback inference)
+        ffmpeg # Media pipeline (voice/audio skills)
+        chromium # Headless browser skill
+        tmux # Session management for long-running bot processes
+        jq # JSON processing for API responses
+        curl # HTTP requests for webhooks
+        wget # File downloads
+      ];
+
+    ageIdentityPaths = ["~/.ssh/id_ed25519_homemanager"];
+    session_recording = false;
   };
 }

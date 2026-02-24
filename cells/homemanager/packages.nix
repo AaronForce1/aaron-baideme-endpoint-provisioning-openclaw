@@ -74,6 +74,16 @@ in {
         zsh-autosuggestions
         zsh-syntax-highlighting
 
+        # OpenClaw AI Agent runtime dependencies
+        nodejs_22 # OpenClaw requires Node.js 22+
+        nodePackages.pnpm # Primary package manager for OpenClaw
+        sqlite # OpenClaw memory/storage backend
+        ollama # Local LLM support (optional, for offline inference)
+        ffmpeg # Media pipeline for voice/audio capabilities
+        chromium # Browser automation / headless browser skill
+        wget
+        curl
+
         # from inputs
         inputs.agenix.packages.agenix
         inputs.std.std.cli.std

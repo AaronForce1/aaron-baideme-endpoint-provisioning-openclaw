@@ -101,7 +101,38 @@
         bindkey '^f' autosuggest-accept
         # agenix
         export EDITOR="vim"
+
+        # npm global bin (for openclaw and other globally installed npm tools)
+        export PATH="$HOME/.npm-global/bin:$PATH"
+        export NPM_CONFIG_PREFIX="$HOME/.npm-global"
       ''
+      + (
+        if user.openclaw or false
+        then ''
+
+          # OpenClaw AI bot helpers
+          # Install / upgrade openclaw runtime (idempotent)
+          openclaw-install() {
+            echo "Installing openclaw@latest via npm..."
+            npm install -g openclaw@latest
+          }
+
+          # Tail openclaw logs with colour
+          alias oclaw-tail='openclaw logs --follow'
+
+          # Quick status check
+          openclaw-doctor() {
+            echo "=== Node.js ===" && node --version
+            echo "=== npm ===" && npm --version
+            echo "=== pnpm ===" && pnpm --version
+            echo "=== openclaw ===" && openclaw --version 2>/dev/null || echo "openclaw not installed — run: openclaw-install"
+            echo "=== ollama ===" && ollama --version 2>/dev/null || echo "ollama not running"
+            echo "=== sqlite3 ===" && sqlite3 --version
+            echo "=== chromium ===" && chromium --version 2>/dev/null || echo "chromium not found"
+          }
+        ''
+        else ""
+      )
       + (
         if builtins.hasAttr "session_recording" user && user.session_recording
         then ''
