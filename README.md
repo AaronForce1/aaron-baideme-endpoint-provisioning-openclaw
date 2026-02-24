@@ -32,7 +32,7 @@ Declarative macOS endpoint provisioning built on [Nix Flakes](https://nixos.wiki
 ### 1. Install Nix
 
 ```sh
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install)
 ```
 
 Restart your shell after installation.
